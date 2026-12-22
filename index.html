@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0e23" />
+    <meta
+      name="description"
+      content="夜巡 NOC — 一款扮演大学夜间网络值班员的互动诊断游戏。读懂心跳、流量、时延和告警背后的线索，在故障发生前出手。"
+    />
+    <title>夜巡 NOC · 校园网睡着了，它的心跳还在</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="sky-aurora sky-aurora--one" aria-hidden="true"></div>
+    <div class="sky-aurora sky-aurora--two" aria-hidden="true"></div>
+    <div class="side-note side-note--left" aria-hidden="true">NIGHT SHIFT · 23:47 — 06:00 · STAY CURIOUS</div>
+    <div class="side-note side-note--right" aria-hidden="true">IF THE NETWORK BREATHES, LISTEN.</div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="夜巡 NOC 首页">
+        <svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true">
+          <rect x="2" y="2" width="42" height="42" rx="14" fill="#c7f36b"/>
+          <path d="M23 28.5a10.5 10.5 0 1 1 9.5-6l-4.2 4.6Z" fill="#121126"/>
+          <circle cx="19.4" cy="21.8" r="2.2" fill="#c7f36b"/>
+          <circle cx="28.4" cy="19.6" r="1.6" fill="#c7f36b"/>
+          <path d="M7 24h7l2.7-7 4.8 15 3.4-10 2.5 5.3 2.8-3.3H39" fill="none" stroke="#ff7a63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-copy"><strong>夜巡 NOC</strong><small>CAMPUS NIGHTWATCH</small></span>
+      </a>
+      <div class="shift-pill"><i aria-hidden="true"></i>值班中 <span>23:47 — 06:00</span></div>
+      <nav class="topbar-nav" aria-label="页面导航">
+        <button class="top-link" id="manualBtn" type="button">值班手册 <span aria-hidden="true">?</span></button>
+        <a class="top-link top-link--source" href="https://github.com/Mhnecraot/campus-network-monitor">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <p class="hero-kicker"><span>NIGHT SHIFT 001</span> CAMPUS NETWORK · ON CALL</p>
+          <h1 id="heroTitle">校园网睡着了，<br /><em>它的心跳还在。</em></h1>
+        </div>
+        <div class="hero-side">
+          <p>23:47，值班室的屏幕亮着。你是这所大学的夜间网络守夜人：五张工单，五个还没睡的同学，在等一个能听懂数字的人。</p>
+          <div class="hero-progress"><span>今夜进度</span><b id="heroProgress">00 / 05</b><div class="hero-pips" id="heroPips" aria-hidden="true"></div></div>
+        </div>
+      </section>
+
+      <section class="nightshift" aria-label="夜间值班室">
+        <aside class="ticket-wrap" aria-label="当前深夜工单">
+          <article class="ticket-paper" id="ticketPaper"></article>
+        </aside>
+
+        <section class="monitor-stack" aria-label="实时网络监护">
+          <header class="monitor-top">
+            <div class="monitor-title"><i class="monitor-dot" aria-hidden="true"></i><span>LIVE TELEMETRY</span><strong>校园网生命体征</strong></div>
+            <div class="score-block" aria-label="当前守护值"><span>守护值</span><strong id="scoreValue">000</strong><small>/ <span id="scoreMax">500</span></small></div>
+          </header>
+
+          <div class="signal-grid" id="signalGrid" aria-label="当前关键指标"></div>
+
+          <div class="campus-panel">
+            <div class="campus-head">
+              <div>
+                <span class="mini-label">CAMPUS PULSE</span>
+                <h2>此刻的校园，谁在失眠？</h2>
+              </div>
+              <div class="campus-legend" aria-label="状态图例">
+                <span><i class="legend-dot legend-dot--ok"></i>呼吸匀称</span>
+                <span><i class="legend-dot legend-dot--watch"></i>值得留意</span>
+                <span><i class="legend-dot legend-dot--alert"></i>正在呼救</span>
+              </div>
+            </div>
+            <div class="campus-map-wrap">
+              <svg class="campus-map" id="campusMap" viewBox="0 0 880 332" role="img" aria-label="校园各区域当前状态图"></svg>
+              <div class="map-scan" aria-hidden="true"></div>
+            </div>
+            <p class="campus-caption"><span>每个方块上的读数，都是它此刻的「脉搏」。</span><span>告警不是答案，只是线索。</span></p>
+          </div>
+
+          <div class="night-pulse" aria-hidden="true">
+            <div class="pulse-copy">
+              <span class="mini-label">THE NETWORK IS BREATHING</span>
+              <p>它没有喊救命。它只是把线索，藏进了每一次波动里。</p>
+            </div>
+            <svg class="pulse-line" viewBox="0 0 440 52" preserveAspectRatio="none">
+              <path class="pulse-base" d="M0 29H72l9-6 10 14 11-29 12 39 12-22 10 4h45l8-6 10 12 10-6h70l12-6 10 15 11-9h46l10-9 12 15 11-6h49"/>
+              <path class="pulse-trace" pathLength="1" d="M0 29H72l9-6 10 14 11-29 12 39 12-22 10 4h45l8-6 10 12 10-6h70l12-6 10 15 11-9h46l10-9 12 15 11-6h49"/>
+            </svg>
+          </div>
+        </section>
+      </section>
+
+      <section class="field-notes" aria-labelledby="notesTitle">
+        <div class="notes-intro">
+          <p class="section-kicker">WHAT A NIGHT SHIFT TEACHES YOU</p>
+          <h2 id="notesTitle">网管不是“重启侠”。</h2>
+          <p>真正值钱的不是背命令，而是看见趋势、提出假设、再找一条证据确认它。今晚五张工单，每张都藏着一种网络运维的真本事。</p>
+        </div>
+        <ol class="notes-list">
+          <li><span>01</span><div><h3>先听，再动手</h3><p>总流量、时延、CPU、DNS 耗时……告警只是嗓子，指标才是心电图。趋势和分布往往比单个红色数字更诚实。</p></div></li>
+          <li><span>02</span><div><h3>顺着层次排障</h3><p>Wi‑Fi 信号、IP 地址、域名解析、路由与带宽，一层层问“问题到底卡在哪”。能 ping 通 IP 却打不开网页，就是经典的分层线索。</p></div></li>
+          <li><span>03</span><div><h3>在用户报障前出手</h3><p>最漂亮的一次处理，是工单还没来。温度在涨、风扇已停、丢包还是 0%——看得懂趋势的人，能把故障按在摇篮里。</p></div></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>夜巡 NOC © 2026 Mhnecraot · 一个关于“听懂网络心跳”的虚构互动游戏。</span>
+      <span>纯前端 · 无依赖 · 无追踪 · <a href="https://github.com/Mhnecraot/campus-network-monitor">源代码</a></span>
+    </footer>
+
+    <dialog class="manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
+      <div class="manual-paper">
+        <button class="dialog-close" id="manualClose" type="button" aria-label="关闭值班手册">×</button>
+        <p class="section-kicker">NIGHT WATCH MANUAL</p>
+        <h2 id="manualTitle">欢迎接班，<br />守夜人。</h2>
+        <ol class="manual-list">
+          <li><b>读一眼工单。</b>左边是一张深夜工单：时间、地点、发生了什么，以及值班员听见的四条线索。</li>
+          <li><b>看看大屏的生命体征。</b>右边是此刻的实时指标与校园各区域的脉搏。注意对比：哪些数字炸了？哪些数字却稳得很？这种反差通常藏着根因。</li>
+          <li><b>选一个处置动作。</b>每张工单有四个选项，只有一个最合理。选错会看到后果、扣 25 守护值，但还能继续试；选对会给出结案报告。</li>
+          <li><b>接下一张，直到天亮。</b>五张工单全部结案后会有一张夜班回执。满分 500；每单首次答对得 100，每次误判少 25。分数不重要，听懂心跳比较重要。</li>
+        </ol>
+        <p class="manual-note">这是一个纯虚构的教学游戏：所有校园、设备、告警与人物都是模拟的；页面不会连接任何真实网络或监控系统。真实网络运维请遵循学校规范与变更流程。</p>
+        <button class="manual-ok" id="manualCloseBottom" type="button">明白了，开始听诊</button>
+      </div>
+    </dialog>
+
+    <dialog class="report-dialog" id="reportDialog" aria-labelledby="reportTitle"></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
